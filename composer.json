@@ -10,6 +10,13 @@
     "config": {
         "allow-plugins": {
             "dealerdirect/phpcodesniffer-composer-installer": true
+        },
+        "policy": {
+            "advisories": {
+                "ignore-id": {
+                    "PKSA-mh9b-91zm-m1gy": "wp-coding-standards/wpcs is a dev-only linting tool, never shipped in the plugin; advisory doesn't affect this repo's runtime code."
+                }
+            }
         }
     }
 }
