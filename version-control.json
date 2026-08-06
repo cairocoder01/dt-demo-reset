@@ -1,7 +1,7 @@
 {
   "name": "Disciple.Tools - Demo Reset",
-  "version": "0.1",
-  "last_updated": "2021-03",
+  "version": "0.2",
+  "last_updated": "2026-08",
   "author": "cairocoder01",
   "author_homepage": "https://github.com/cairocoder01",
   "git_owner": "cairocoder01",
@@ -15,7 +15,7 @@
   "license_url": "https://raw.githubusercontent.com/cairocoder01/dt-demo-reset/master/LICENSE",
   "readme_url": "https://raw.githubusercontent.com/cairocoder01/dt-demo-reset/master/README.md",
   "requires": "4.7",
-  "tested": "5.7",
+  "tested": "7.0.2",
   "upgrade_notice": "Upgrade to get the latest features.",
   "banners": {
     "low": "https://raw.githubusercontent.com/cairocoder01/dt-demo-reset/master/documentation/banner.png",
@@ -25,6 +25,6 @@
   "sections": {
     "description": "Snapshots the current contacts, groups, and connections on a Disciple.Tools site, then restores that snapshot on a schedule (or on demand) so a public demo site can be freely edited and reset back to a known baseline.",
     "installation": "(Required) You must have the Disciple.Tools Theme installed before using this plugin.",
-    "changelog": "0.1 - Initial release"
+    "changelog": "0.2 - Login message feature added.\n0.1 - Initial release."
   }
 }
