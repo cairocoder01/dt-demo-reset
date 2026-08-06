@@ -48,12 +48,17 @@ class DT_Demo_Reset_Menu {
                    class="nav-tab <?php echo esc_html( ( 'snapshot' === $tab || ! isset( $_GET['tab'] ) ) ? 'nav-tab-active' : '' ); ?>"><?php esc_html_e( 'Snapshot', 'dt-demo-reset' ); ?></a>
                 <a href="<?php echo esc_attr( $link ) . 'schedule' ?>"
                    class="nav-tab <?php echo esc_html( ( 'schedule' === $tab ) ? 'nav-tab-active' : '' ); ?>"><?php esc_html_e( 'Schedule', 'dt-demo-reset' ); ?></a>
+                <a href="<?php echo esc_attr( $link ) . 'login-message' ?>"
+                   class="nav-tab <?php echo esc_html( ( 'login-message' === $tab ) ? 'nav-tab-active' : '' ); ?>"><?php esc_html_e( 'Login Message', 'dt-demo-reset' ); ?></a>
             </h2>
 
             <?php
             switch ( $tab ) {
                 case 'schedule':
                     ( new DT_Demo_Reset_Tab_Schedule() )->content();
+                    break;
+                case 'login-message':
+                    ( new DT_Demo_Reset_Tab_Login_Message() )->content();
                     break;
                 case 'snapshot':
                 default:
@@ -358,6 +363,94 @@ class DT_Demo_Reset_Tab_Schedule {
                             <?php esc_html_e( 'Regenerate Key', 'dt-demo-reset' ); ?>
                         </button>
                     </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <br>
+        <?php
+    }
+}
+
+/**
+ * Class DT_Demo_Reset_Tab_Login_Message
+ */
+class DT_Demo_Reset_Tab_Login_Message {
+
+    public function content() {
+        $this->process_form();
+        ?>
+        <div class="wrap">
+            <div id="poststuff">
+                <div id="post-body" class="metabox-holder columns-2">
+                    <div id="post-body-content">
+                        <?php $this->main_column() ?>
+                    </div>
+                    <div id="postbox-container-1" class="postbox-container">
+                        <?php $this->right_column() ?>
+                    </div>
+                    <div id="postbox-container-2" class="postbox-container"></div>
+                </div>
+            </div>
+        </div>
+        <?php
+    }
+
+    public function process_form() {
+        if ( ! isset( $_POST['dt_demo_reset_nonce'] ) ||
+            ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['dt_demo_reset_nonce'] ) ), 'dt_demo_reset_login_message' ) ) {
+            return;
+        }
+
+        if ( ! isset( $_POST['dt_demo_reset_save_login_message'] ) ) {
+            return;
+        }
+
+        DT_Demo_Reset_Login_Message::update_settings( [
+            'enabled' => ! empty( $_POST['login_message_enabled'] ),
+            'message' => isset( $_POST['login_message_text'] ) ? wp_kses_post( wp_unslash( $_POST['login_message_text'] ) ) : '',
+        ] );
+
+        echo '<div class="notice notice-success"><p>' . esc_html__( 'Settings saved.', 'dt-demo-reset' ) . '</p></div>';
+    }
+
+    public function main_column() {
+        $settings = DT_Demo_Reset_Login_Message::get_settings();
+        ?>
+        <form method="post">
+            <?php wp_nonce_field( 'dt_demo_reset_login_message', 'dt_demo_reset_nonce' ) ?>
+            <table class="widefat striped">
+                <thead><tr><th colspan="2"><?php esc_html_e( 'Login Page Message', 'dt-demo-reset' ); ?></th></tr></thead>
+                <tbody>
+                <tr>
+                    <td><?php esc_html_e( 'Show message on login pages', 'dt-demo-reset' ); ?></td>
+                    <td><input type="checkbox" name="login_message_enabled" value="1" <?php checked( $settings['enabled'] ); ?>></td>
+                </tr>
+                <tr>
+                    <td><?php esc_html_e( 'Message', 'dt-demo-reset' ); ?></td>
+                    <td>
+                        <textarea name="login_message_text" rows="4" class="large-text" placeholder="<?php esc_attr_e( 'e.g. Demo login: demo@example.com / Demo123!', 'dt-demo-reset' ); ?>"><?php echo esc_textarea( $settings['message'] ); ?></textarea>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+            <br>
+            <button class="button button-primary" type="submit" name="dt_demo_reset_save_login_message" value="1">
+                <?php esc_html_e( 'Save Settings', 'dt-demo-reset' ); ?>
+            </button>
+        </form>
+        <br>
+        <?php
+    }
+
+    public function right_column() {
+        ?>
+        <table class="widefat striped">
+            <thead><tr><th><?php esc_html_e( 'Where This Shows', 'dt-demo-reset' ); ?></th></tr></thead>
+            <tbody>
+            <tr>
+                <td>
+                    <?php esc_html_e( 'This message appears below the "Login" heading and above the form, on both the standard WordPress login page (wp-login.php) and the Disciple.Tools theme\'s own login page. Useful for showing visitors the demo account credentials to log in with. Basic HTML (bold, line breaks, links) is allowed.', 'dt-demo-reset' ); ?>
                 </td>
             </tr>
             </tbody>

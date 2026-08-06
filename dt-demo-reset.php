@@ -5,7 +5,7 @@
  * Description: Snapshots the current contacts, groups, and connections on a Disciple.Tools site, then restores that snapshot on a schedule (or on demand) so a public demo site can be freely edited and reset back to a known baseline.
  * Text Domain: dt-demo-reset
  * Domain Path: /languages
- * Version:  0.1
+ * Version:  0.2
  * Author URI: https://github.com/cairocoder01
  * GitHub Plugin URI: https://github.com/cairocoder01/dt-demo-reset
  * Requires at least: 4.7.0
@@ -89,6 +89,7 @@ class DT_Demo_Reset {
         require_once( 'includes/class-reset.php' );
         require_once( 'includes/class-cron.php' );
         require_once( 'includes/class-banner.php' );
+        require_once( 'includes/class-login-message.php' );
 
         // Always loaded (not gated to REST requests only): the Schedule admin
         // tab reads/regenerates the shared secret used by DT_Demo_Reset_Endpoints.
@@ -277,21 +278,21 @@ if ( !function_exists( 'dt_hook_ajax_notice_handler' ) ){
  * Also, see the instructions for version updating to understand the steps involved.
  * @see https://github.com/DiscipleTools/disciple-tools-version-control/wiki/How-to-Update-the-Starter-Plugin
  */
-//add_action( 'plugins_loaded', function (){
-//    if ( ( is_admin() || wp_doing_cron() ) && !( is_multisite() && class_exists( 'DT_Multisite' ) ) ){
-//        // Check for plugin updates
-//        if ( ! class_exists( 'Puc_v4_Factory' ) ) {
-//            if ( file_exists( get_template_directory() . '/dt-core/libraries/plugin-update-checker/plugin-update-checker.php' ) ){
-//                require( get_template_directory() . '/dt-core/libraries/plugin-update-checker/plugin-update-checker.php' );
-//            }
-//        }
-//        if ( class_exists( 'Puc_v4_Factory' ) ){
-//            Puc_v4_Factory::buildUpdateChecker(
-//                'https://raw.githubusercontent.com/cairocoder01/dt-demo-reset/master/version-control.json',
-//                __FILE__,
-//                'dt-demo-reset'
-//            );
-//
-//        }
-//    }
-//} );
+add_action( 'plugins_loaded', function (){
+   if ( ( is_admin() || wp_doing_cron() ) && !( is_multisite() && class_exists( 'DT_Multisite' ) ) ){
+       // Check for plugin updates
+       if ( ! class_exists( 'Puc_v4_Factory' ) ) {
+           if ( file_exists( get_template_directory() . '/dt-core/libraries/plugin-update-checker/plugin-update-checker.php' ) ){
+               require( get_template_directory() . '/dt-core/libraries/plugin-update-checker/plugin-update-checker.php' );
+           }
+       }
+       if ( class_exists( 'Puc_v4_Factory' ) ){
+           Puc_v4_Factory::buildUpdateChecker(
+               'https://raw.githubusercontent.com/cairocoder01/dt-demo-reset/master/version-control.json',
+               __FILE__,
+               'dt-demo-reset'
+           );
+
+       }
+   }
+} );
