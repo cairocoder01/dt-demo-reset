@@ -25,6 +25,6 @@
   "sections": {
     "description": "Snapshots the current contacts, groups, and connections on a Disciple.Tools site, then restores that snapshot on a schedule (or on demand) so a public demo site can be freely edited and reset back to a known baseline.",
     "installation": "(Required) You must have the Disciple.Tools Theme installed before using this plugin.",
-    "changelog": "0.2 - Login message feature added.\n0.1 - Initial release."
+    "changelog": "0.2.1 - Development tooling updates (coding standards, CI).\n0.2 - Login message feature added.\n0.1 - Initial release."
   }
 }
