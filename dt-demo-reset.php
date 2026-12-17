@@ -5,7 +5,7 @@
  * Description: Snapshots the current contacts, groups, and connections on a Disciple.Tools site, then restores that snapshot on a schedule (or on demand) so a public demo site can be freely edited and reset back to a known baseline.
  * Text Domain: dt-demo-reset
  * Domain Path: /languages
- * Version:  0.2
+ * Version:  0.2.1
  * Author URI: https://github.com/cairocoder01
  * GitHub Plugin URI: https://github.com/cairocoder01/dt-demo-reset
  * Requires at least: 4.7.0
