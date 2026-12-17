@@ -1,7 +1,8 @@
 {
     "require-dev": {
-        "dealerdirect/phpcodesniffer-composer-installer": "1.*",
-        "wp-coding-standards/wpcs": "3.4.*"
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.2",
+        "wp-coding-standards/wpcs": "^3.4.1",
+        "squizlabs/php_codesniffer": "^3.13.6"
     },
     "scripts": {
         "lint": "./test/test_phpcs.sh",
@@ -10,13 +11,6 @@
     "config": {
         "allow-plugins": {
             "dealerdirect/phpcodesniffer-composer-installer": true
-        },
-        "policy": {
-            "advisories": {
-                "ignore-id": {
-                    "PKSA-mh9b-91zm-m1gy": "wp-coding-standards/wpcs is a dev-only linting tool, never shipped in the plugin; advisory doesn't affect this repo's runtime code."
-                }
-            }
         }
     }
 }
